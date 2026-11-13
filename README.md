@@ -1,4 +1,4 @@
-# Easy Gemini v4.3.7
+# Easy Gemini v4.3.8
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)](https://developer.chrome.com/docs/extensions/mv3/intro/)
@@ -13,7 +13,9 @@ Easy Gemini では、クラウドAPI・ローカルLLM・CLIサブスク枠（OA
 
 | プロバイダー | モデル名 | 内部モデルID | 概要・特徴 | 認証方式 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Google Gemini** | **Gemini 3.8 Flash**（既定） | `gemini-3.8-flash` | 高速・高精度の標準主力モデル | APIキー / Google認証 |
+| **Google Gemini** | **Gemini 4 Hydrogen** | `gemini-4-hydrogen` | 日常的なコーディングやエージェント処理向け | APIキー / Google認証 |
+| | **Gemini 4 Argon** | `gemini-4-argon` | 高度な推論・コード生成向け。無料枠では利用不可 | 有料API利用枠 |
+| | **Gemini 3.8 Flash**（既定） | `gemini-3.8-flash` | 高速・高精度の標準主力モデル | APIキー / Google認証 |
 | | **Gemini 3.8 Pro** | `gemini-3.8-pro` | 複雑な推論・コード生成に適した最上位モデル | APIキー / Google認証 |
 | | **Gemini 3.7 Flash** | `gemini-3.7-flash` | 安定版 Flash モデル | APIキー / Google認証 |
 | | **Gemini 3.5 Flash Lite** | `gemini-3.5-flash-lite` | 極めて低遅延・軽量なコスト効率重視モデル | APIキー / Google認証 |
@@ -224,6 +226,10 @@ Easy Gemini/
 - **Vanilla JavaScript** (フレームワーク不使用)
 
 ## 📝 更新履歴
+
+### v4.3.8
+- Gemini 4 HydrogenとGemini 4 Argonをモデル選択に追加しました。
+- Geminiの料金表示が3.8 Flashの単価による概算であることを明記しました。
 
 ### v4.3.7
 - Hermes WSLでHTMLやバッククォートを含む入力を正しく渡せるように修正しました。
