@@ -1,4 +1,4 @@
-# Easy Gemini v4.3.8
+# Easy Gemini v4.4.0
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)](https://developer.chrome.com/docs/extensions/mv3/intro/)
@@ -13,24 +13,23 @@ Easy Gemini では、クラウドAPI・ローカルLLM・CLIサブスク枠（OA
 
 | プロバイダー | モデル名 | 内部モデルID | 概要・特徴 | 認証方式 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Google Gemini** | **Gemini 4 Hydrogen** | `gemini-4-hydrogen` | 日常的なコーディングやエージェント処理向け | APIキー / Google認証 |
-| | **Gemini 4 Argon** | `gemini-4-argon` | 高度な推論・コード生成向け。無料枠では利用不可 | 有料API利用枠 |
-| | **Gemini 3.8 Flash**（既定） | `gemini-3.8-flash` | 高速・高精度の標準主力モデル | APIキー / Google認証 |
-| | **Gemini 3.8 Pro** | `gemini-3.8-pro` | 複雑な推論・コード生成に適した最上位モデル | APIキー / Google認証 |
-| | **Gemini 3.7 Flash** | `gemini-3.7-flash` | 安定版 Flash モデル | APIキー / Google認証 |
-| | **Gemini 3.5 Flash Lite** | `gemini-3.5-flash-lite` | 極めて低遅延・軽量なコスト効率重視モデル | APIキー / Google認証 |
+| **Google Gemini** | **Gemini 4 Hydrogen**（既定） | `gemini-4-hydrogen` | Geminiの既定モデル | APIキー / Google認証 |
+| | **Gemini 4 Neon** | `gemini-4-neon` | 選択可能なGeminiモデル | APIキー / Google認証 |
+| | **Gemini 4 Carbon** | `gemini-4-carbon` | 選択可能なGeminiモデル | APIキー / Google認証 |
 | **Anthropic Claude** | **Claude Opus 5.5** | `claude-opus-5-5` | 卓越した論理的推論力を誇る最上位フラッグシップ | Claude APIキー |
 | | **Claude Sonnet 5.5** | `claude-sonnet-5-5` | 日常作業から開発までこなす主力バランスモデル | Claude APIキー |
 | | **Claude Haiku 5.5** | `claude-haiku-5-5` | 超高速・軽量な第5世代モデル | Claude APIキー |
 | | **Claude Fable 5.1** | `claude-fable-5-1` | 高度な長文推敲・エージェント向け推論モデル | Claude APIキー |
 | | **Claude Sonnet 5.5 (Agent SDK・試験)** | `claude-sdk-sonnet-5-5` | API従量課金不要でWebサブスク枠を使う経路 | Claude Code CLI ログイン |
 | | **Claude Opus 5.5 (Agent SDK・試験)** | `claude-sdk-opus-5-5` | API従量課金不要でWebサブスク枠を使う経路 | Claude Code CLI ログイン |
-| **OpenAI GPT** | **GPT-6 Astra** | `gpt-6-astra` | 最高峰の推論・創造性能を持つ第6世代最上位 | OpenAI APIキー |
+| **OpenAI GPT** | **GPT-6.3 Astra** | `gpt-6.3-astra` | 高度な推論や文章作成に対応するモデル | OpenAI APIキー |
+| | **GPT-6 Astra** | `gpt-6-astra` | 高い推論・創造性能を持つ第6世代モデル | OpenAI APIキー |
 | | **GPT-6.1 Terra** | `gpt-6.1-terra` | 文章作成や画面の理解に対応するモデル | OpenAI APIキー |
 | | **GPT-6 Sol** | `gpt-6-sol` | 高性能かつ万能な第6世代標準モデル | OpenAI APIキー |
 | | **GPT-6 Luna** | `gpt-6-luna` | 応答速度と効率に優れた第6世代軽量モデル | OpenAI APIキー |
 | | **GPT-6 Sol (Hermes WSL)** | `hermes-gpt-6-wsl` | WSL上のHermes経由でChatGPTサブスク枠を利用 | WSL Hermes (openai-codex) |
 | | **GPT-6.1 Terra (Hermes WSL)** | `hermes-gpt-6.1-terra-wsl` | WSL上のHermes経由でGPT-6.1 Terraを利用 | WSL Hermes (openai-codex) |
+| | **GPT-6.3 Astra (Hermes WSL)** | `hermes-gpt-6.3-astra-wsl` | WSL上のHermes経由でGPT-6.3 Astraを利用 | WSL Hermes (openai-codex) |
 | | **Codex App Server (Local)** | `codex-app-server` | ローカルのCodex App Serverと直結するエージェント | Native Messaging |
 | **xAI Grok** | **Grok 4.7** | `grok-4.7` | xAIの最新フラッグシップモデル | Grok APIキー |
 | | **Grok 4.3** | `grok-4.3` | 実績のある安定版主力モデル | Grok APIキー |
@@ -59,7 +58,7 @@ Easy Gemini では、クラウドAPI・ローカルLLM・CLIサブスク枠（OA
 
 ### 📝 プリセット管理
 - よく使う指示（プロンプト）をプリセットとして保存
-- JSON形式でのエクスポート/インポート
+- 管理画面でJSON形式のエクスポート/インポートとSKILL.mdの読み込み・書き出しに対応
 - 最大200個のプリセットを管理
 
 ### 📚 履歴機能
@@ -82,7 +81,7 @@ Easy Gemini では、クラウドAPI・ローカルLLM・CLIサブスク枠（OA
 - プリセット管理画面で、名前・本文検索とフォルダ絞り込みができます。
 - 既存フォルダはプルダウンから選択でき、新規フォルダはフォルダ名を入力して保存できます。
 - プリセット一覧はドラッグ＆ドロップで表示順を入れ替えられます。
-- サイドパネルのプリセット選択は、フォルダごとに折りたたみ表示できます。
+- サイドパネルでは全フォルダが閉じた状態で表示され、一覧を開いて選択できます。
 ## 🚀 インストール方法
 
 ### Chrome Web Storeから（準備中）
@@ -141,8 +140,8 @@ OllamaへGGUFをインポートすると、Ollamaのモデル保存領域へモ�
 4. 設定画面の「接続テスト」をクリックして「接続成功！」と出れば準備完了です。
 ※ あらかじめPCに Node.js がインストールされており、Codex CLI (`npm install -g @openai/codex`) が利用できる環境が必要です。
 
-### Hermes GPT-5.5 (WSL) の利用設定（オプション）
-`GPT-5.5 (Hermes WSL)` は、WSL 上の Hermes から `openai-codex` provider を使って実行します。OpenAI API キーを使う通常の `GPT-5.6` とは別経路です。Hermes の openai-codex provider では現時点で `gpt-5.6` が最終応答を返さないため、既定値は `gpt-5.5` のままにしています。
+### Hermes GPT (WSL) の利用設定（オプション）
+Hermes WSLのGPTモデルは、WSL上のHermesから `openai-codex` providerを使って実行します。モデル選択にはGPT-6 Sol、GPT-6.1 Terra、GPT-6.3 AstraのHermes経路があります。
 
 1. WSL に Hermes をセットアップする
 2. WSL のターミナルで OpenAI Codex OAuth 認証を追加する
@@ -153,8 +152,8 @@ OllamaへGGUFをインポートすると、Ollamaのモデル保存領域へモ�
    ```bash
    hermes auth status openai-codex
    ```
-4. `logged in` と表示されたら、Easy Gemini の設定画面で「Hermes GPT-5.5 (WSL)」の接続テストを実行する
-5. サイドパネルのモデル選択で `GPT-5.5 (Hermes WSL)` を選ぶ
+4. `logged in` と表示されたら、Easy Geminiの設定画面で「Hermes GPT接続テスト」を実行する
+5. サイドパネルで利用したいHermes WSLのGPTモデルを選ぶ
 
 認証は通常、同じ WSL 環境では1回設定すれば継続利用できます。トークンの期限切れ、ログアウト、WSL環境の作り直し、別ユーザー・別WSLディストリビューションでは再認証が必要です。
 
@@ -172,7 +171,8 @@ OllamaへGGUFをインポートすると、Ollamaのモデル保存領域へモ�
 ### プリセットの活用
 1. 「プリセット管理」から新規プリセットを作成
 2. 名前と内容を入力して保存
-3. メイン画面でプリセットを選択し「挿入」をクリック
+3. メイン画面でフォルダを開き、プリセットを選択して「挿入」をクリック
+4. JSONやSKILL.mdの読み込み・書き出しはプリセット管理画面で行う
 
 ### Avatar System
 1. 「アバター／Skill管理」を開き、Avatar PackとTask Skill Packを開発用フォルダまたは交換用JSONから読み込みます。
@@ -226,6 +226,12 @@ Easy Gemini/
 - **Vanilla JavaScript** (フレームワーク不使用)
 
 ## 📝 更新履歴
+
+### v4.4.0
+- GPT-6.3 AstraをOpenAI APIとHermes WSLのモデル選択に追加しました。
+- Gemini 4 Hydrogenを既定にし、Gemini 4 Neon / Carbonを選択できるようにしました。
+- プリセット欄のカテゴリを初期状態で閉じ、見出しと挿入ボタンの位置を固定しました。読み込み・書き出しは管理画面で行えます。
+- 各画面のバージョン表記を4.4.0に統一しました。
 
 ### v4.3.8
 - Gemini 4 HydrogenとGemini 4 Argonをモデル選択に追加しました。

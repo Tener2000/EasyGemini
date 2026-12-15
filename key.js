@@ -151,7 +151,7 @@
 
   // コストレート（$/1M tokens）
   const COST_RATES = {
-    gemini: { input: 0.15, output: 0.60 },       // Gemini 3.8 Flash
+    gemini: { input: 1.50, output: 7.50 },       // Gemini 4 Hydrogen
     claude: { input: 2.00, output: 10.00 },       // Claude Sonnet 5.5
     openai: { input: 2.00, output: 10.00 },       // GPT-6 Sol
     grok: { input: 1.25, output: 2.50 }           // Grok 4.3

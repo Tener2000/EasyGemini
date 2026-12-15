@@ -1,4 +1,4 @@
-// Easy Gemini v4.3.8
+// Easy Gemini v4.4.0
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => Array.from(root.querySelectorAll(q));
 
@@ -73,7 +73,7 @@ const XAI_HOST = 'https://api.x.ai/v1';
 const API_USAGE_KEY = 'easyGemini.apiUsage';
 const HISTORY_KEY = 'easyGemini.history';
 const HISTORY_MAX = 100;
-const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
 const LEGACY_OPENAI_MODELS = new Set([
   'gpt-5.6',
   'gpt-5.6-terra',
@@ -90,22 +90,27 @@ const LEGACY_MODEL_ALIASES = {
   'gpt-6': 'gpt-6-sol',
   'astra': 'gpt-6-astra',
   'gpt-6-lune': 'gpt-6-luna',
-  'gemini-3.6-flash': 'gemini-3.8-flash',
-  'gemini-3.5-flash': 'gemini-3.8-flash',
-  'gemini-3.1-flash-lite': 'gemini-3.5-flash-lite',
-  'gemini-3.1-pro-preview': 'gemini-3.8-pro',
-  'gemini-2.5-pro': 'gemini-3.8-pro',
-  'gemini-2.5-flash': 'gemini-3.8-flash',
-  'gemini-2.5-flash-lite': 'gemini-3.5-flash-lite',
-  'gemini-2.0-flash': 'gemini-3.8-flash',
-  'gemini-2.0-flash-001': 'gemini-3.8-flash',
-  'gemini-2.0-pro-exp-02-05': 'gemini-3.8-pro',
-  'gemini-3-flash-preview': 'gemini-3.8-flash',
-  'gemini-3.5-pro': 'gemini-3.8-pro',
-  'gemini-3-pro-preview': 'gemini-3.8-pro',
-  'gemini-3.1-flash-lite-preview': 'gemini-3.5-flash-lite',
-  'gemini-1.5-pro': 'gemini-3.8-pro',
-  'gemini-1.5-flash': 'gemini-3.8-flash',
+  'gemini-4-argon': 'gemini-4-carbon',
+  'gemini-3.8-flash': 'gemini-4-hydrogen',
+  'gemini-3.8-pro': 'gemini-4-carbon',
+  'gemini-3.7-flash': 'gemini-4-hydrogen',
+  'gemini-3.6-flash': 'gemini-4-hydrogen',
+  'gemini-3.5-flash': 'gemini-4-hydrogen',
+  'gemini-3.5-flash-lite': 'gemini-4-hydrogen',
+  'gemini-3.1-flash-lite': 'gemini-4-hydrogen',
+  'gemini-3.1-pro-preview': 'gemini-4-carbon',
+  'gemini-2.5-pro': 'gemini-4-carbon',
+  'gemini-2.5-flash': 'gemini-4-hydrogen',
+  'gemini-2.5-flash-lite': 'gemini-4-hydrogen',
+  'gemini-2.0-flash': 'gemini-4-hydrogen',
+  'gemini-2.0-flash-001': 'gemini-4-hydrogen',
+  'gemini-2.0-pro-exp-02-05': 'gemini-4-carbon',
+  'gemini-3-flash-preview': 'gemini-4-hydrogen',
+  'gemini-3.5-pro': 'gemini-4-carbon',
+  'gemini-3-pro-preview': 'gemini-4-carbon',
+  'gemini-3.1-flash-lite-preview': 'gemini-4-hydrogen',
+  'gemini-1.5-pro': 'gemini-4-carbon',
+  'gemini-1.5-flash': 'gemini-4-hydrogen',
   'claude-opus-5.5': 'claude-opus-5-5',
   'claude-opus-5': 'claude-opus-5-5',
   'claude-opus-4-8': 'claude-opus-5-5',
@@ -266,10 +271,9 @@ function renderPresetOptions(input, picker, list) {
   });
 
   let selected = false;
-  Array.from(groups.entries()).forEach(([folder, items], folderIndex) => {
+  Array.from(groups.entries()).forEach(([folder, items]) => {
     const details = document.createElement('details');
     details.className = 'preset-folder';
-    details.open = folderIndex === 0;
 
     const summary = document.createElement('summary');
     summary.textContent = `${folder} (${items.length})`;
@@ -461,9 +465,6 @@ function bindSessionUI(root, s) {
   const presetSel = $('[data-k="presetSel"]', root);
   const presetPicker = $('[data-k="presetPicker"]', root);
   const insertPresetBtn = $('[data-k="insertPreset"]', root);
-  const exportPresetsBtn = $('[data-k="exportPresets"]', root);
-  const importBtn = $('[data-k="importBtn"]', root);
-  const importInput = $('[data-k="importInput"]', root);
   const grabBtn = $('[data-k="grabPage"]', root);
   const thinkingWrap = $('#thinkingWrap', root);
   const thinkingCheck = $('[data-k="thinking"]', root);
@@ -689,50 +690,6 @@ function bindSessionUI(root, s) {
     s.tpl = tplEl.value; s.updatedAt = now();
     toast(`挿入: ${p.name}`);
   });
-  exportPresetsBtn.addEventListener('click', async () => {
-    const list = await loadPresets();
-    const blob = new Blob([JSON.stringify({ version: 3, items: list }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `easy-gemini-presets-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  });
-  importBtn.addEventListener('click', () => importInput.click());
-  importInput.addEventListener('change', async (e) => {
-    const file = (e.target.files || [])[0]; e.target.value = '';
-    if (!file) return;
-    try {
-      const rawText = await file.text();
-      const isMarkdown = file.name.endsWith('.md') || file.name.endsWith('.markdown') || (!rawText.trim().startsWith('{') && !rawText.trim().startsWith('['));
-      let items = [];
-      if (isMarkdown) {
-        const parsed = parseSkillMarkdown(rawText, file.name);
-        items = [parsed];
-      } else {
-        const json = JSON.parse(rawText);
-        items = Array.isArray(json?.items) ? json.items : (Array.isArray(json) ? json : []);
-      }
-      if (!Array.isArray(items) || !items.length) throw new Error('形式が不正です');
-      const current = await loadPresets();
-      const merged = current.slice();
-      for (const raw of items) {
-        const it = normalizePreset(raw);
-        if (!it.name || !it.text) continue;
-        const ex = merged.find(x => samePresetKey(x, it));
-        if (ex) {
-          ex.text = it.text;
-          ex.folder = normalizePresetFolder(it.folder);
-          ex.updatedAt = Date.now();
-        } else {
-          merged.push({ ...it, id: newId(), createdAt: Date.now(), updatedAt: Date.now() });
-        }
-      }
-      const next = merged.slice(0, PRESET_MAX);
-      await chrome.storage.local.set({ [PRESET_KEY]: next });
-      renderPresetOptions(presetSel, presetPicker, next);
-      toast('プリセット/Skillを読み込みました');
-    } catch (e2) { alert('読み込みに失敗: ' + (e2.message || e2)); }
-  });
-
   grabBtn.addEventListener('click', async () => {
     try {
       grabBtn.disabled = true; grabBtn.textContent = '取得中…';
@@ -1349,7 +1306,7 @@ function bindSessionUI(root, s) {
     const isGrok = modelVal.startsWith('grok-');
     const isLocal = modelVal === 'local-llm' || modelVal.startsWith('local-gemma-4') || modelVal === 'local-qwen3.8-27b';
     const isHermesGrokWsl = modelVal === 'hermes-grok-oauth-wsl';
-    const isHermesGptWsl = modelVal === 'hermes-gpt-6-wsl' || modelVal === 'hermes-gpt-5.5-wsl' || modelVal === 'hermes-gpt-6.1-terra-wsl';
+    const isHermesGptWsl = modelVal === 'hermes-gpt-6-wsl' || modelVal === 'hermes-gpt-5.5-wsl' || modelVal === 'hermes-gpt-6.1-terra-wsl' || modelVal === 'hermes-gpt-6.3-astra-wsl';
     const isCodexAppServer = modelVal === 'codex-app-server';
 
     if (hasComposition && !isLocal) {
@@ -1537,7 +1494,7 @@ function bindSessionUI(root, s) {
       } else if (isHermesGptWsl) {
         out = await callHermesCliText({
           provider: hermesGptProvider,
-          model: modelVal === 'hermes-gpt-6.1-terra-wsl' ? 'gpt-6.1-terra' : hermesGptModel,
+          model: modelVal === 'hermes-gpt-6.3-astra-wsl' ? 'gpt-6.3-astra' : modelVal === 'hermes-gpt-6.1-terra-wsl' ? 'gpt-6.1-terra' : hermesGptModel,
           text: finalPrompt,
           systemPrompt,
           signal: s.abort.signal

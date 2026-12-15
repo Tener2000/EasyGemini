@@ -118,7 +118,7 @@ function formatHermesError(text) {
     return 'Hermes の openai-codex 認証が未設定です。WSL のターミナルで `hermes auth add openai-codex --type oauth` を実行してログインしてください。';
   }
   if (/Unknown provider 'openai'/i.test(raw)) {
-    return "Hermes provider 'openai' は未登録です。GPT-5.5 (Hermes WSL) では provider に `openai-codex` を指定してください。";
+    return "Hermes provider 'openai' は未登録です。Hermes GPT (WSL) では provider に `openai-codex` を指定してください。";
   }
   return raw || 'Hermes failed';
 }
